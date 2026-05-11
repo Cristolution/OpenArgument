@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react';
+import { useCallback, useRef, useEffect } from 'react';
 import CodeMirror from '@uiw/react-codemirror';
 import { markdown } from '@codemirror/lang-markdown';
 import { oneDark } from '@codemirror/theme-one-dark';
@@ -19,9 +19,23 @@ const lightTheme = EditorView.theme({
 });
 
 export default function EditorPanel() {
-  const { rawSource, setRawSource, parseSource, theme, document } = useStore();
+  const { rawSource, setRawSource, parseSource, theme, document, pendingInsert, clearInsert } = useStore();
   const isDark = theme === 'dark';
   const editorViewRef = useRef<EditorView | null>(null);
+  const cursorPosRef = useRef<number>(0);
+
+  // Handle symbol insertion from palette
+  useEffect(() => {
+    if (!pendingInsert || !editorViewRef.current) return;
+    const view = editorViewRef.current;
+    const { symbol } = pendingInsert;
+    const insertPos = cursorPosRef.current;
+    view.dispatch({
+      changes: { from: insertPos, insert: symbol },
+      selection: { anchor: insertPos + symbol.length },
+    });
+    clearInsert();
+  }, [pendingInsert, clearInsert]);
 
   const handleChange = useCallback((value: string) => {
     setRawSource(value);
@@ -31,14 +45,13 @@ export default function EditorPanel() {
     parseSource();
   };
 
-
-
   const extensions = [
     markdown(),
     EditorView.lineWrapping,
     EditorView.updateListener.of(update => {
       if (update.view) {
         editorViewRef.current = update.view;
+        cursorPosRef.current = update.view.state.selection.main.head;
       }
     }),
   ];

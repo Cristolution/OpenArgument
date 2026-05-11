@@ -6,7 +6,7 @@ import GraphView from './components/GraphView';
 import SymbolPalette from './components/SymbolPalette';
 
 export default function App() {
-  const { theme, viewMode, visiblePanels } = useStore();
+  const { theme, viewMode, visiblePanels, insertSymbol } = useStore();
   const isDark = theme === 'dark';
 
   const showEditor = visiblePanels.has('editor');
@@ -51,7 +51,7 @@ export default function App() {
             }`}
             style={{ width: '220px', minWidth: '180px' }}
           >
-            <SymbolPalette />
+            <SymbolPalette onInsert={insertSymbol} />
           </div>
         )}
       </main>

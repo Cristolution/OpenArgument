@@ -57,11 +57,6 @@ export default function Header() {
         </div>
         <div>
           <span className="font-bold text-base tracking-tight">OpenArgument</span>
-          {document?.metadata?.title && (
-            <span className={`ml-2 text-xs ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
-              — {document.metadata.title}
-            </span>
-          )}
         </div>
         {document?.warnings && document.warnings.length > 0 && (
           <span className="ml-1 px-1.5 py-0.5 text-xs rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30 font-mono">

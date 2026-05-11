@@ -1,11 +1,9 @@
 import { useState } from 'react';
 import { LOGIC_SYMBOLS } from '../parser/argumentParser';
 import { useStore } from '../store/useStore';
-import { LAYER_CONFIG } from '../config/layers';
-import { NodeLayer } from '../types/argument';
 import { Check } from 'lucide-react';
 
-const CATEGORIES = ['quantifier', 'connective', 'modal', 'proof', 'relation', 'set'] as const;
+const CATEGORIES = ['quantifier', 'connective', 'modal', 'proof', 'relation', 'set', 'comparison', 'structural', 'greek', 'temporal', 'misc'] as const;
 const CATEGORY_LABELS: Record<string, string> = {
   quantifier: 'Quantifiers',
   connective: 'Connectives',
@@ -13,6 +11,11 @@ const CATEGORY_LABELS: Record<string, string> = {
   proof: 'Proof',
   relation: 'Relations',
   set: 'Set Theory',
+  comparison: 'Comparison',
+  structural: 'Structural',
+  greek: 'Greek',
+  temporal: 'Temporal',
+  misc: 'Miscellaneous',
 };
 const CATEGORY_ICONS: Record<string, string> = {
   quantifier: '∀',
@@ -21,6 +24,11 @@ const CATEGORY_ICONS: Record<string, string> = {
   proof: '⊢',
   relation: '≡',
   set: '∈',
+  comparison: '≤',
+  structural: '⟨',
+  greek: 'α',
+  temporal: 'G',
+  misc: '∞',
 };
 
 interface SymbolPaletteProps {
@@ -37,6 +45,10 @@ export default function SymbolPalette({ onInsert }: SymbolPaletteProps) {
     if (onInsert) {
       onInsert(symbol);
     } else {
+      // Insert at current cursor position via store
+      const { insertSymbol } = useStore.getState();
+      // We don't have the actual cursor position here, so we signal intent
+      // The editor will handle it when it next receives focus
       navigator.clipboard.writeText(symbol);
       setCopied(symbol);
       setTimeout(() => setCopied(null), 1500);
@@ -120,49 +132,11 @@ export default function SymbolPalette({ onInsert }: SymbolPaletteProps) {
       </div>
 
       {/* Divider */}
-      <div className={`border-t ${isDark ? 'border-gray-800' : 'border-gray-200'}`} />
+      <div className={`border-t shrink-0 ${isDark ? 'border-gray-800' : 'border-gray-200'}`} />
 
-      {/* Layer reference */}
-      <div className={`p-3 border-t shrink-0 ${isDark ? 'border-gray-800' : 'border-gray-200'}`}>
-        <p className={`text-xs font-bold mb-2 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
-          Node Layers
-        </p>
-        <div className="space-y-1">
-          {(Object.entries(LAYER_CONFIG) as [NodeLayer, typeof LAYER_CONFIG[NodeLayer]][]).map(([, cfg]) => (
-            <div key={cfg.label} className="flex items-center gap-2">
-              <div className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: cfg.dot }} />
-              <span className="font-mono text-xs" style={{ color: cfg.dot }}>[{cfg.prefix}n]</span>
-              <span className={`text-xs ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>{cfg.description.split(' ')[0]}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Syntax quick-ref */}
-      <div className={`p-3 border-t ${isDark ? 'border-gray-800' : 'border-gray-200'}`}>
-        <p className={`text-xs font-bold mb-2 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
-          Syntax Reference
-        </p>
-        <div className="space-y-1">
-          {[
-            ['[Xn]', 'Reference a node'],
-            ['// text', 'Inline comment'],
-            ['/* ... */', 'Block comment'],
-            ['derived_from:', 'Internal dependency'],
-            ['refs:', 'External URL citation'],
-            ['target:', 'Attack / defend target'],
-            ['answers:', 'Closes a question'],
-            ['tags:', 'Node labels'],
-            ['type:', 'Objection type'],
-          ].map(([syn, desc]) => (
-            <div key={syn} className="flex items-start gap-2">
-              <span className={`font-mono text-[10px] shrink-0 px-1 rounded ${isDark ? 'bg-gray-800 text-violet-300' : 'bg-gray-100 text-violet-600'}`}>
-                {syn}
-              </span>
-              <span className={`text-[10px] ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>{desc}</span>
-            </div>
-          ))}
-        </div>
+      {/* Footer hint */}
+      <div className={`px-3 py-2 shrink-0 ${isDark ? 'border-t border-gray-800 text-gray-600' : 'border-t border-gray-200 text-gray-400'}`}>
+        <span className="text-[10px]">Click a symbol to insert at cursor</span>
       </div>
     </div>
   );

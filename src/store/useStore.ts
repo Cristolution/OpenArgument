@@ -17,6 +17,9 @@ interface AppState {
   visiblePanels: Set<Panel>;
   selectedNodeId: string | null;
 
+  // Symbol insertion
+  pendingInsert: { symbol: string; cursorPos: number } | null;
+
   // Actions
   setRawSource: (src: string) => void;
   parseSource: () => void;
@@ -26,6 +29,8 @@ interface AppState {
   togglePanel: (p: Panel) => void;
   selectNode: (id: string | null) => void;
   importFile: (content: string) => void;
+  insertSymbol: (symbol: string, cursorPos: number) => void;
+  clearInsert: () => void;
 }
 
 const DEFAULT_SOURCE = `---
@@ -124,6 +129,7 @@ export const useStore = create<AppState>((set, get) => ({
   viewMode: 'linear',
   visiblePanels: new Set(['editor', 'view', 'symbols'] as Panel[]),
   selectedNodeId: null,
+  pendingInsert: null,
 
   setRawSource: (src) => set({ rawSource: src }),
 
@@ -158,4 +164,8 @@ export const useStore = create<AppState>((set, get) => ({
     const doc = parseArgument(content);
     set({ rawSource: content, document: doc });
   },
+
+  insertSymbol: (symbol, cursorPos) => set({ pendingInsert: { symbol, cursorPos } }),
+
+  clearInsert: () => set({ pendingInsert: null }),
 }));

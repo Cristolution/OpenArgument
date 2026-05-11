@@ -33,7 +33,6 @@ export const LOGIC_SYMBOLS: Record<string, { display: string; meaning: string; c
   '⊕': { display: '⊕', meaning: 'Exclusive or — "xor"', category: 'connective' },
   '⊓': { display: '⊓', meaning: 'Logical NAND', category: 'connective' },
   '⊔': { display: '⊔', meaning: 'Logical NOR', category: 'connective' },
-  '⊃': { display: '⊃', meaning: 'Material implication', category: 'connective' },
 
   // Modal operators
   '◇': { display: '◇', meaning: 'Modal possibility — "possibly"', category: 'modal' },
@@ -128,7 +127,6 @@ export const LOGIC_SYMBOLS: Record<string, { display: string; meaning: string; c
   '∇': { display: '∇', meaning: 'Nabla — gradient / laplacian', category: 'misc' },
   '∂': { display: '∂', meaning: 'Partial derivative', category: 'misc' },
   '∞': { display: '∞', meaning: 'Infinity', category: 'misc' },
-  '∝': { display: '∝', meaning: 'Proportional to', category: 'misc' },
   '∫': { display: '∫', meaning: 'Integral', category: 'misc' },
   '⊏': { display: '⊏', meaning: 'Strict partial order', category: 'misc' },
   '⊑': { display: '⊑', meaning: 'Partial order', category: 'misc' },
