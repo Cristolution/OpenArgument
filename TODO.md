@@ -1,7 +1,6 @@
-- [ ] real time parsing
-- [ ] make an skill to generate arguments based on the system aka project we have
-- [ ] enahcne the ui and ux 
-- [ ] make the symbols panel and littl bit bigger and the main catagoires as dorp down 
-- [ ] make the style of the scroll bars all fit the style of the website
-- [ ] write todo 
-- [ ] 
+- [x] real time parsing
+- [x] make an skill to generate arguments based on the system aka project we have
+- [ ] enahcne the ui and ux
+- [x] make the symbols panel and littl bit bigger and the main catagoires as dorp down
+- [x] make the style of the scroll bars all fit the style of the website
+- [x] write todo

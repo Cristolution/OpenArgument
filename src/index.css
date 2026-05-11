@@ -1,1 +1,74 @@
 @import "tailwindcss";
+
+/* Global scrollbar styling */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: oklch(0.45 0.09 285) oklch(0.15 0.01 285);
+}
+
+/* Webkit scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(0.45 0.09 285);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.55 0.12 285);
+}
+
+/* Light theme scrollbars */
+.light-scrollbar::-webkit-scrollbar-thumb {
+  background: oklch(0.70 0.02 285);
+}
+
+.light-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.60 0.03 285);
+}
+
+/* Dark theme specific overrides */
+.dark,
+.dark * {
+  scrollbar-color: oklch(0.45 0.09 285) oklch(0.12 0.01 285);
+}
+
+/* Custom scrollbar for panels */
+.overflow-y-auto::-webkit-scrollbar,
+.overflow-y-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-track,
+.overflow-y-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb,
+.overflow-y-scroll::-webkit-scrollbar-thumb {
+  background: oklch(0.35 0.05 285);
+  border-radius: 3px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb:hover,
+.overflow-y-scroll::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.45 0.08 285);
+}
+
+/* Light mode panel scrollbars */
+.bg-gray-50 .overflow-y-auto::-webkit-scrollbar-thumb,
+.bg-white .overflow-y-auto::-webkit-scrollbar-thumb {
+  background: oklch(0.80 0.02 285);
+}
+
+.bg-gray-50 .overflow-y-auto::-webkit-scrollbar-thumb:hover,
+.bg-white .overflow-y-auto::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.65 0.03 285);
+}

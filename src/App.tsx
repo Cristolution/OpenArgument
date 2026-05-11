@@ -49,7 +49,7 @@ export default function App() {
             className={`flex flex-col border-l overflow-hidden ${
               isDark ? 'border-gray-800' : 'border-gray-200'
             }`}
-            style={{ width: '220px', minWidth: '180px' }}
+            style={{ width: '320px', minWidth: '280px' }}
           >
             <SymbolPalette onInsert={insertSymbol} />
           </div>

@@ -41,7 +41,20 @@ export default function EditorPanel() {
     setRawSource(value);
   }, [setRawSource]);
 
+  // Debounced real-time parsing
+  const debounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => {
+    if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
+    debounceTimerRef.current = setTimeout(() => {
+      parseSource();
+    }, 800);
+    return () => {
+      if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
+    };
+  }, [rawSource, parseSource]);
+
   const handleParse = () => {
+    if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
     parseSource();
   };
 
@@ -119,7 +132,7 @@ export default function EditorPanel() {
       }`}>
         <span>{rawSource.split('\n').length} lines</span>
         <span className={`${isDark ? 'text-gray-600' : 'text-gray-300'}`}>
-          Ctrl+Enter to parse
+          Auto-parse on
         </span>
         <span>{document?.nodes.length ?? 0} nodes parsed</span>
       </div>
