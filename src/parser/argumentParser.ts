@@ -149,6 +149,11 @@ function stripComments(text: string): string {
 
 // ─── Parse inline text into segments ──────────────────────────────────────────
 export function parseInlineText(text: string): ParsedSegment[] {
+  // Normalize parenthetical refs: (A1, A3, S1) → [A1] [A3] [S1] and (A1) → [A1]
+  const normalized = text.replace(/\(([A-Z]{1,2}\d+(?:\s*,\s*[A-Z]{1,2}\d+)+)\)/g, (_, ids) =>
+    ids.split(/\s*,\s*/).map(id => `[${id.trim()}]`).join(' ')
+  ).replace(/\(([A-Z]{1,2}\d+)\)/g, '[$1]');
+
   const segments: ParsedSegment[] = [];
   // Match [ID] references or symbol chars
   const regex = /\[([A-Z]{1,2}\d+)\]|([∀∃∄→↔∧∨¬⊃⊕◇□◯⊢⊨⊥⊤≡≠∈∉⊂⊆∩∪∅∴∵≈])/g;
@@ -226,12 +231,14 @@ export function parseArgument(source: string): ArgDocument {
   const lines = rest.split('\n');
   let currentNodeId: string | null = null;
   let currentNodeLines: string[] = [];
+  let currentIsBlockNode = false;
   let lineNumber = 0;
 
-  // We'll collect raw node blocks first
+  // Simple statement tracking: id -> accumulated text
+  const simpleStatementTexts: Record<string, { text: string; layer: NodeLayer; startLine: number }> = {};
+
+  // Block node raw lines
   const rawBlocks: Array<{ id: string; lines: string[]; startLine: number }> = [];
-  // Simple statement lines (not block nodes)
-  const simpleStatements: Array<{ id: string; text: string; layer: NodeLayer; startLine: number }> = [];
 
   // Section tracking
   let currentSection: NodeLayer | null = null;
@@ -250,8 +257,13 @@ export function parseArgument(source: string): ArgDocument {
     if (currentNodeId && currentNodeLines.length > 0) {
       rawBlocks.push({ id: currentNodeId, lines: [...currentNodeLines], startLine: lineNumber - currentNodeLines.length });
     }
+    // Also clear any simple statement that was registered for this ID to avoid duplicates
+    if (currentNodeId && currentNodeId in simpleStatementTexts) {
+      delete simpleStatementTexts[currentNodeId];
+    }
     currentNodeId = null;
     currentNodeLines = [];
+    currentIsBlockNode = false;
   }
 
   for (let i = 0; i < lines.length; i++) {
@@ -262,7 +274,10 @@ export function parseArgument(source: string): ArgDocument {
 
     // Section heading
     if (trimmed.startsWith('#')) {
-      flushBlock();
+      if (currentIsBlockNode) {
+        flushBlock();
+      }
+      currentNodeId = null; // stop simple statement continuation
       const heading = trimmed.replace(/^#+\s*/, '').toLowerCase();
       for (const [key, layer] of Object.entries(SECTION_MAP)) {
         if (heading.includes(key)) {
@@ -278,30 +293,55 @@ export function parseArgument(source: string): ArgDocument {
     if (blockNodeMatch) {
       flushBlock();
       currentNodeId = blockNodeMatch[1];
+      currentIsBlockNode = true;
       continue;
     }
 
     // Simple statement: [S1] text
     const simpleMatch = trimmed.match(/^\[([A-Z]{1,2}\d+)\]\s+(.+)/);
-    if (simpleMatch && currentSection && !currentNodeId) {
+    if (simpleMatch && currentSection && !currentIsBlockNode && trimmed) {
       const id = simpleMatch[1];
       const text = simpleMatch[2];
       const layer = getLayer(id);
-      simpleStatements.push({ id, text, layer, startLine: lineNumber });
+      simpleStatementTexts[id] = { text, layer, startLine: lineNumber };
+      // Track this so following indented lines continue this statement
+      currentNodeId = id;
       continue;
     }
 
-    // Content of current block
-    if (currentNodeId && trimmed) {
+    // Continuation of a simple statement (any indented line that isn't a block/node header, section, or English translation)
+    // Skip lines starting with underscore + ID pattern like _P1: or _S1: (English translations)
+    // If a continuation line looks like a block key:value, switch to block mode
+    if (currentNodeId && !currentIsBlockNode && trimmed && !trimmed.match(/^\[([A-Z]{1,2}\d+)\]/) && !trimmed.startsWith('#') && !trimmed.match(/^\[([A-Z]{1,2}\d+)\]\s*:/) && !trimmed.match(/^_[A-Z]{1,2}\d+:/)) {
+      // If it looks like a block key:value, switch to block mode
+      if (trimmed.match(/^[a-zA-Z_][a-zA-Z0-9_]*\s*:/)) {
+        // Flush any pending simple statement before switching to block mode
+        if (currentNodeId && currentNodeId in simpleStatementTexts) {
+          const { text, layer, startLine } = simpleStatementTexts[currentNodeId];
+          rawBlocks.push({ id: currentNodeId, lines: [`text: ${text}`], startLine });
+          delete simpleStatementTexts[currentNodeId];
+        }
+        currentNodeLines = [];
+        currentIsBlockNode = true;
+        currentNodeId = null; // prevent flushBlock from pushing duplicate when section heading arrives
+        currentNodeLines.push(strippedLine);
+      } else if (currentNodeId in simpleStatementTexts) {
+        simpleStatementTexts[currentNodeId].text += ' ' + trimmed;
+      }
+      continue;
+    }
+
+    // Content of current block node (block format with key: value)
+    if (currentIsBlockNode && currentNodeId && trimmed) {
       currentNodeLines.push(strippedLine);
     }
   }
   flushBlock();
 
-  // Process simple statements
-  for (const s of simpleStatements) {
+  // Process simple statements — ids come from the map keys
+  for (const [id, s] of Object.entries(simpleStatementTexts)) {
     const node: ArgNode = {
-      id: s.id,
+      id,
       layer: s.layer,
       text: s.text,
       parsedText: parseInlineText(s.text),
@@ -309,7 +349,7 @@ export function parseArgument(source: string): ArgDocument {
       warnings: [],
     };
     nodes.push(node);
-    nodeMap.set(s.id, node);
+    nodeMap.set(id, node);
   }
 
   // Process block nodes
