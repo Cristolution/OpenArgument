@@ -23,13 +23,11 @@ function ArgNodeComponent({ data, selected }: NodeProps) {
     <div
       className="relative rounded-xl border-2 px-3 py-2 min-w-[160px] max-w-[260px] shadow-lg transition-all"
       style={{
-        borderColor: selected ? '#a78bfa' : config.dot,
-        background: isDark ? '#111827' : '#ffffff',
+        borderColor: selected ? 'var(--info)' : config.dot,
+        background: 'var(--bg-secondary)',
         boxShadow: selected
           ? `0 0 0 3px ${config.dot}55`
-          : isDark
-            ? '0 4px 12px rgba(0,0,0,0.5)'
-            : '0 4px 12px rgba(0,0,0,0.1)',
+          : '0 4px 12px rgba(0,0,0,0.15)',
       }}
     >
       <Handle type="target" position={Position.Top} style={{ background: config.dot, border: 'none', width: 8, height: 8 }} />
@@ -45,25 +43,27 @@ function ArgNodeComponent({ data, selected }: NodeProps) {
           [{node.id}]
         </span>
         {node.warnings && node.warnings.length > 0 && (
-          <AlertTriangle size={11} className="text-amber-400" />
+          <AlertTriangle size={11} style={{ color: 'var(--warning)' }} />
         )}
       </div>
 
       {/* Text */}
       <p
         className="text-xs leading-relaxed line-clamp-4"
-        style={{ color: isDark ? '#d1d5db' : '#374151' }}
+        style={{ color: 'var(--text-primary)' }}
       >
         {node.parsedText.map((seg, i) => {
           if (seg.kind === 'ref') return <span key={i} style={{ color: config.dot }} className="font-mono font-semibold">[{seg.refId}]</span>;
-          if (seg.kind === 'symbol') return <span key={i} className="font-mono font-bold" style={{ color: '#a78bfa' }}>{seg.value}</span>;
+          if (seg.kind === 'symbol') return <span key={i} className="font-mono font-bold" style={{ color: 'var(--info)' }}>{seg.value}</span>;
           return <span key={i}>{seg.value}</span>;
         })}
       </p>
 
       {/* Type badge */}
       {node.type && (
-        <span className="mt-1 inline-block text-xs px-1.5 py-0.5 rounded font-medium bg-rose-500/15 text-rose-400">
+        <span className="mt-1 inline-block text-xs px-1.5 py-0.5 rounded font-medium"
+          style={{ backgroundColor: 'var(--error)', color: '#fff', opacity: 0.85 }}
+        >
           {node.type}
         </span>
       )}
@@ -135,8 +135,9 @@ function GraphInner() {
             fontWeight: 600,
           },
           labelBgStyle: {
-            fill: isDark ? '#111827' : '#ffffff',
-            fillOpacity: 0.85,
+            fontSize: 10,
+            fill: 'var(--bg-secondary)',
+            fillOpacity: 0.9,
           },
           markerEnd: {
             type: MarkerType.ArrowClosed,
@@ -159,7 +160,7 @@ function GraphInner() {
   const handleExportPng = async () => {
     if (!containerRef.current) return;
     const dataUrl = await toPng(containerRef.current, {
-      backgroundColor: isDark ? '#030712' : '#f9fafb',
+      backgroundColor: isDark ? '#1a1918' : '#faf9f7',
       pixelRatio: 2,
     });
     const a = window.document.createElement('a');
@@ -169,13 +170,13 @@ function GraphInner() {
   };
 
   return (
-    <div className="flex flex-col h-full" ref={containerRef}>
+    <div className="flex flex-col h-full" ref={containerRef} style={{ backgroundColor: 'var(--bg-primary)' }}>
       {/* Toolbar */}
-      <div className={`flex items-center justify-between px-4 py-2 border-b shrink-0 ${
-        isDark ? 'border-gray-800 bg-gray-900' : 'border-gray-200 bg-white'
-      }`}>
+      <div className="flex items-center justify-between px-4 py-2 border-b shrink-0"
+        style={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--border)' }}
+      >
         <div className="flex items-center gap-4">
-          <span className={`text-sm font-semibold ${isDark ? 'text-gray-200' : 'text-gray-700'}`}>
+          <span className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
             Graph View
           </span>
           {/* Edge legend */}
@@ -190,9 +191,8 @@ function GraphInner() {
         </div>
         <button
           onClick={handleExportPng}
-          className={`flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-lg ${
-            isDark ? 'bg-gray-800 hover:bg-gray-700 text-gray-300' : 'bg-gray-100 hover:bg-gray-200 text-gray-600'
-          }`}
+          className="flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-lg transition-colors"
+          style={{ backgroundColor: 'var(--bg-tertiary)', color: 'var(--text-secondary)' }}
         >
           <Download size={13} />
           Export PNG
@@ -215,34 +215,34 @@ function GraphInner() {
             variant={BackgroundVariant.Dots}
             gap={20}
             size={1}
-            color={isDark ? '#1f2937' : '#e5e7eb'}
+            color={isDark ? '#2d2b29' : '#e2e0dc'}
           />
           <Controls
             style={{
-              background: isDark ? '#111827' : '#fff',
-              border: isDark ? '1px solid #1f2937' : '1px solid #e5e7eb',
+              background: 'var(--bg-secondary)',
+              border: '1px solid var(--border)',
             }}
           />
           <MiniMap
             nodeColor={(n) => {
               const argNode = document?.nodes.find(an => an.id === (n as Node).id);
-              return argNode ? LAYER_CONFIG[argNode.layer].dot : '#6b7280';
+              return argNode ? LAYER_CONFIG[argNode.layer].dot : '#78716c';
             }}
             style={{
-              background: isDark ? '#111827' : '#f9fafb',
-              border: isDark ? '1px solid #1f2937' : '1px solid #e5e7eb',
+              background: 'var(--bg-secondary)',
+              border: '1px solid var(--border)',
             }}
           />
         </ReactFlow>
 
         {/* Node layer legend */}
-        <div className={`absolute top-3 right-3 rounded-xl border p-3 text-xs space-y-1.5 ${
-          isDark ? 'bg-gray-900/90 border-gray-800' : 'bg-white/90 border-gray-200'
-        } backdrop-blur-sm`}>
+        <div className="absolute top-3 right-3 rounded-xl border p-3 text-xs space-y-1.5 backdrop-blur-sm"
+          style={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--border)' }}
+        >
           {Object.entries(LAYER_CONFIG).map(([, cfg]) => (
             <div key={cfg.label} className="flex items-center gap-2">
               <div className="w-3 h-3 rounded-full" style={{ background: cfg.dot }} />
-              <span className={isDark ? 'text-gray-400' : 'text-gray-600'}>{cfg.label}</span>
+              <span style={{ color: 'var(--text-secondary)' }}>{cfg.label}</span>
             </div>
           ))}
         </div>

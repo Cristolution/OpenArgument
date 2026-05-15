@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { LOGIC_SYMBOLS } from '../parser/argumentParser';
-import { useStore } from '../store/useStore';
 import { Check, ChevronDown } from 'lucide-react';
 
 const CATEGORIES = ['quantifier', 'connective', 'modal', 'proof', 'relation', 'set', 'comparison', 'structural', 'greek', 'temporal', 'misc'] as const;
@@ -36,8 +35,6 @@ interface SymbolPaletteProps {
 }
 
 export default function SymbolPalette({ onInsert }: SymbolPaletteProps) {
-  const { theme } = useStore();
-  const isDark = theme === 'dark';
   const [copied, setCopied] = useState<string | null>(null);
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -60,36 +57,39 @@ export default function SymbolPalette({ onInsert }: SymbolPaletteProps) {
   const currentIcon = activeCategory ? CATEGORY_ICONS[activeCategory] : '∞';
 
   return (
-    <div className={`flex flex-col h-full overflow-hidden ${isDark ? 'bg-gray-950' : 'bg-gray-50'}`}>
+    <div className="flex flex-col h-full overflow-hidden" style={{ backgroundColor: 'var(--bg-primary)' }}>
       {/* Header */}
-      <div className={`px-4 py-3 border-b shrink-0 ${isDark ? 'border-gray-800 bg-gray-900' : 'border-gray-200 bg-white'}`}>
-        <h2 className={`text-sm font-bold mb-1 ${isDark ? 'text-gray-200' : 'text-gray-700'}`}>
+      <div className="px-4 py-3 border-b shrink-0"
+        style={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--border)' }}
+      >
+        <h2 className="text-sm font-bold mb-1" style={{ color: 'var(--text-primary)' }}>
           Symbol Palette
         </h2>
-        <p className={`text-xs ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>
+        <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
           Click to {onInsert ? 'insert' : 'copy'}
         </p>
       </div>
 
       {/* Category dropdown */}
-      <div className={`relative p-2 border-b shrink-0 ${isDark ? 'border-gray-800' : 'border-gray-200'}`}>
+      <div className="relative p-2 border-b shrink-0" style={{ borderColor: 'var(--border)' }}>
         <button
           onClick={() => setDropdownOpen(!dropdownOpen)}
-          className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-colors ${
-            isDark
-              ? 'border-gray-700 bg-gray-800 hover:border-violet-600'
-              : 'border-gray-200 bg-white hover:border-violet-300'
-          }`}
+          className="w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-colors"
+          style={{
+            borderColor: 'var(--border)',
+            backgroundColor: 'var(--bg-secondary)',
+            color: 'var(--text-primary)'
+          }}
         >
           <div className="flex items-center gap-2">
-            <span className={`font-mono text-lg ${isDark ? 'text-violet-400' : 'text-violet-600'}`}>
+            <span className="font-mono text-lg" style={{ color: 'var(--info)' }}>
               {currentIcon}
             </span>
-            <span className={`text-sm font-medium ${isDark ? 'text-gray-200' : 'text-gray-700'}`}>
+            <span className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
               {currentLabel}
             </span>
           </div>
-          <ChevronDown size={14} className={`${isDark ? 'text-gray-400' : 'text-gray-500'} transition-transform ${dropdownOpen ? 'rotate-180' : ''}`} />
+          <ChevronDown size={14} style={{ color: 'var(--text-muted)' }} className={`transition-transform ${dropdownOpen ? 'rotate-180' : ''}`} />
         </button>
 
         {dropdownOpen && (
@@ -100,16 +100,16 @@ export default function SymbolPalette({ onInsert }: SymbolPaletteProps) {
               onClick={() => setDropdownOpen(false)}
             />
             {/* Dropdown menu */}
-            <div className={`absolute top-full left-0 right-0 mt-1 z-20 rounded-lg border shadow-lg overflow-hidden ${
-              isDark ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'
-            }`}>
+            <div className="absolute top-full left-0 right-0 mt-1 z-20 rounded-lg border shadow-lg overflow-hidden"
+              style={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--border)' }}
+            >
               <button
                 onClick={() => { setActiveCategory(null); setDropdownOpen(false); }}
-                className={`w-full flex items-center gap-2 px-3 py-2 text-left text-sm transition-colors ${
-                  !activeCategory
-                    ? isDark ? 'bg-violet-900/40 text-violet-300' : 'bg-violet-50 text-violet-700'
-                    : isDark ? 'text-gray-300 hover:bg-gray-700' : 'text-gray-600 hover:bg-gray-50'
-                }`}
+                className="w-full flex items-center gap-2 px-3 py-2 text-left text-sm transition-colors"
+                style={{
+                  backgroundColor: !activeCategory ? 'var(--bg-tertiary)' : 'transparent',
+                  color: 'var(--text-secondary)'
+                }}
               >
                 <span className="font-mono w-5 text-center">∞</span>
                 <span>All Symbols</span>
@@ -118,11 +118,11 @@ export default function SymbolPalette({ onInsert }: SymbolPaletteProps) {
                 <button
                   key={cat}
                   onClick={() => { setActiveCategory(cat); setDropdownOpen(false); }}
-                  className={`w-full flex items-center gap-2 px-3 py-2 text-left text-sm transition-colors ${
-                    activeCategory === cat
-                      ? isDark ? 'bg-violet-900/40 text-violet-300' : 'bg-violet-50 text-violet-700'
-                      : isDark ? 'text-gray-300 hover:bg-gray-700' : 'text-gray-600 hover:bg-gray-50'
-                  }`}
+                  className="w-full flex items-center gap-2 px-3 py-2 text-left text-sm transition-colors"
+                  style={{
+                    backgroundColor: activeCategory === cat ? 'var(--bg-tertiary)' : 'transparent',
+                    color: activeCategory === cat ? 'var(--info)' : 'var(--text-secondary)'
+                  }}
                 >
                   <span className="font-mono w-5 text-center">{CATEGORY_ICONS[cat]}</span>
                   <span>{CATEGORY_LABELS[cat]}</span>
@@ -135,9 +135,9 @@ export default function SymbolPalette({ onInsert }: SymbolPaletteProps) {
 
       {/* Active filter indicator */}
       {activeCategory && (
-        <div className={`flex items-center gap-2 px-3 py-1.5 text-xs border-b shrink-0 ${
-          isDark ? 'border-gray-800 bg-gray-900/50 text-violet-400' : 'border-gray-100 bg-gray-50 text-violet-600'
-        }`}>
+        <div className="flex items-center gap-2 px-3 py-1.5 text-xs border-b shrink-0"
+          style={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--border)', color: 'var(--info)' }}
+        >
           <span>{filtered.length} symbols</span>
           <button
             onClick={() => setActiveCategory(null)}
@@ -156,23 +156,21 @@ export default function SymbolPalette({ onInsert }: SymbolPaletteProps) {
               key={symbol}
               onClick={() => handleClick(symbol)}
               title={info.meaning}
-              className={`
-                group relative flex flex-col items-center gap-0.5 px-2 py-2.5 rounded-lg border text-center
-                transition-all hover:scale-[1.02] active:scale-[0.98]
-                ${isDark
-                  ? 'border-gray-800 bg-gray-900 hover:border-violet-700 hover:bg-violet-900/20'
-                  : 'border-gray-200 bg-white hover:border-violet-300 hover:bg-violet-50'}
-              `}
+              className="group relative flex flex-col items-center gap-0.5 px-2 py-2.5 rounded-lg border text-center transition-all hover:scale-[1.02] active:scale-[0.98]"
+              style={{
+                borderColor: 'var(--border)',
+                backgroundColor: 'var(--bg-secondary)',
+              }}
             >
-              <span className={`font-mono text-xl font-bold ${isDark ? 'text-violet-300' : 'text-violet-600'}`}>
+              <span className="font-mono text-xl font-bold" style={{ color: 'var(--info)' }}>
                 {symbol}
               </span>
-              <span className={`text-[9px] leading-tight ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>
+              <span className="text-[9px] leading-tight" style={{ color: 'var(--text-muted)' }}>
                 {info.meaning.split('—')[0].trim()}
               </span>
               {copied === symbol && (
                 <span className="absolute top-1 right-1">
-                  <Check size={8} className="text-emerald-400" />
+                  <Check size={8} style={{ color: 'var(--success)' }} />
                 </span>
               )}
             </button>
@@ -181,10 +179,10 @@ export default function SymbolPalette({ onInsert }: SymbolPaletteProps) {
       </div>
 
       {/* Divider */}
-      <div className={`border-t shrink-0 ${isDark ? 'border-gray-800' : 'border-gray-200'}`} />
+      <div className="border-t shrink-0" style={{ borderColor: 'var(--border)' }} />
 
       {/* Footer hint */}
-      <div className={`px-3 py-2 shrink-0 ${isDark ? 'border-t border-gray-800 text-gray-600' : 'border-t border-gray-200 text-gray-400'}`}>
+      <div className="px-3 py-2 shrink-0" style={{ color: 'var(--text-muted)' }}>
         <span className="text-[10px]">Click symbol to insert at cursor</span>
       </div>
     </div>

@@ -8,13 +8,13 @@ import { Play, AlertTriangle } from 'lucide-react';
 
 // Custom light theme
 const lightTheme = EditorView.theme({
-  '&': { background: '#ffffff', color: '#1f2937' },
-  '.cm-content': { caretColor: '#6366f1' },
-  '.cm-cursor': { borderLeftColor: '#6366f1' },
+  '&': { background: '#faf9f7', color: '#1c1917' },
+  '.cm-content': { caretColor: '#7c3aed' },
+  '.cm-cursor': { borderLeftColor: '#7c3aed' },
   '.cm-selectionBackground': { background: '#ddd6fe' },
-  '.cm-activeLine': { background: '#f5f3ff' },
-  '.cm-gutters': { background: '#f9fafb', borderRight: '1px solid #e5e7eb', color: '#9ca3af' },
-  '.cm-activeLineGutter': { background: '#ede9fe' },
+  '.cm-activeLine': { background: '#f5f4f2' },
+  '.cm-gutters': { background: '#f5f4f2', borderRight: '1px solid #e2e0dc', color: '#a8a29e' },
+  '.cm-activeLineGutter': { background: '#efeceb' },
   '.cm-lineNumbers .cm-gutterElement': { minWidth: '28px' },
 });
 
@@ -70,17 +70,17 @@ export default function EditorPanel() {
   ];
 
   return (
-    <div className={`flex flex-col h-full ${isDark ? 'bg-gray-950' : 'bg-gray-50'}`}>
+    <div className="flex flex-col h-full overflow-hidden" style={{ backgroundColor: 'var(--bg-primary)' }}>
       {/* Toolbar */}
-      <div className={`flex items-center justify-between px-3 py-2 border-b shrink-0 ${
-        isDark ? 'border-gray-800 bg-gray-900' : 'border-gray-200 bg-white'
-      }`}>
+      <div className="flex items-center justify-between px-3 py-2 border-b shrink-0"
+        style={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--border)' }}
+      >
         <div className="flex items-center gap-2">
-          <span className={`text-sm font-semibold ${isDark ? 'text-gray-200' : 'text-gray-700'}`}>
+          <span className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
             Editor
           </span>
           {document?.warnings && document.warnings.length > 0 && (
-            <span className="flex items-center gap-1 text-xs text-amber-400">
+            <span className="flex items-center gap-1 text-xs" style={{ color: 'var(--warning)' }}>
               <AlertTriangle size={11} />
               {document.warnings.length}
             </span>
@@ -89,7 +89,8 @@ export default function EditorPanel() {
         <div className="flex items-center gap-1">
           <button
             onClick={handleParse}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white transition-colors"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-white transition-colors"
+            style={{ backgroundColor: 'var(--text-primary)' }}
             title="Parse document (Ctrl+Enter)"
           >
             <Play size={12} />
@@ -125,15 +126,11 @@ export default function EditorPanel() {
       </div>
 
       {/* Status bar */}
-      <div className={`flex items-center justify-between px-3 py-1.5 border-t text-xs shrink-0 ${
-        isDark
-          ? 'border-gray-800 bg-gray-900 text-gray-500'
-          : 'border-gray-200 bg-white text-gray-400'
-      }`}>
+      <div className="flex items-center justify-between px-3 py-1.5 border-t text-xs shrink-0"
+        style={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--border)', color: 'var(--text-muted)' }}
+      >
         <span>{rawSource.split('\n').length} lines</span>
-        <span className={`${isDark ? 'text-gray-600' : 'text-gray-300'}`}>
-          Auto-parse on
-        </span>
+        <span>Auto-parse on</span>
         <span>{document?.nodes.length ?? 0} nodes parsed</span>
       </div>
     </div>

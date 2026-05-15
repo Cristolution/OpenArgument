@@ -30,7 +30,7 @@ export default function LinearView() {
   const handleExportPng = async () => {
     if (!containerRef.current) return;
     const dataUrl = await toPng(containerRef.current, {
-      backgroundColor: isDark ? '#030712' : '#ffffff',
+      backgroundColor: isDark ? '#1a1918' : '#faf9f7',
       pixelRatio: 2,
     });
     const a = window.document.createElement('a');
@@ -48,20 +48,20 @@ export default function LinearView() {
   }
 
   return (
-    <div className={`flex flex-col h-full ${isDark ? 'bg-gray-950' : 'bg-gray-50'}`}>
+    <div className="flex flex-col h-full" style={{ backgroundColor: 'var(--bg-primary)' }}>
       {/* Toolbar */}
-      <div className={`flex items-center justify-between px-4 py-2 border-b ${
-        isDark ? 'border-gray-800 bg-gray-900' : 'border-gray-200 bg-white'
-      }`}>
+      <div className="flex items-center justify-between px-4 py-2 border-b"
+        style={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--border)' }}
+      >
         <div className="flex items-center gap-3">
-          <span className={`text-sm font-semibold ${isDark ? 'text-gray-200' : 'text-gray-700'}`}>
+          <span className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
             Linear View
           </span>
-          <span className={`text-xs ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>
+          <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
             {document.nodes.length} nodes
           </span>
           {document.warnings.length > 0 && (
-            <span className="flex items-center gap-1 text-xs text-amber-400">
+            <span className="flex items-center gap-1 text-xs" style={{ color: 'var(--warning)' }}>
               <AlertTriangle size={12} />
               {document.warnings.length} warning{document.warnings.length > 1 ? 's' : ''}
             </span>
@@ -69,11 +69,8 @@ export default function LinearView() {
         </div>
         <button
           onClick={handleExportPng}
-          className={`flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-lg transition-colors ${
-            isDark
-              ? 'bg-gray-800 hover:bg-gray-700 text-gray-300'
-              : 'bg-gray-100 hover:bg-gray-200 text-gray-600'
-          }`}
+          className="flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-lg transition-colors"
+          style={{ backgroundColor: 'var(--bg-tertiary)', color: 'var(--text-secondary)' }}
         >
           <Download size={13} />
           Export PNG
@@ -81,29 +78,28 @@ export default function LinearView() {
       </div>
 
       {/* Document header */}
-      <div ref={containerRef} className={`flex-1 overflow-y-auto`}>
-        <div className={`px-6 py-5 border-b ${isDark ? 'border-gray-800' : 'border-gray-200'}`}>
-          <h1 className={`text-xl font-bold mb-1 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+      <div ref={containerRef} className="flex-1 overflow-y-auto">
+        <div className="px-6 py-5 border-b" style={{ borderColor: 'var(--border)' }}>
+          <h1 className="text-xl font-bold mb-1" style={{ color: 'var(--text-primary)' }}>
             {document.metadata.title ?? 'Untitled Argument'}
           </h1>
           <div className="flex flex-wrap gap-2 mt-2">
             {document.metadata.id && (
-              <MetaBadge label="ID" value={document.metadata.id} isDark={isDark} />
+              <MetaBadge label="ID" value={document.metadata.id} />
             )}
             {document.metadata.field && (
-              <MetaBadge label="Field" value={document.metadata.field} isDark={isDark} />
+              <MetaBadge label="Field" value={document.metadata.field} />
             )}
             {document.metadata.version && (
-              <MetaBadge label="v" value={document.metadata.version} isDark={isDark} />
+              <MetaBadge label="v" value={document.metadata.version} />
             )}
             {document.metadata.created && (
-              <MetaBadge label="Created" value={document.metadata.created} isDark={isDark} />
+              <MetaBadge label="Created" value={document.metadata.created} />
             )}
             {document.metadata.tags?.map(t => (
-              <span key={t} className={`text-xs px-2 py-0.5 rounded-full font-medium ${
-                isDark ? 'bg-violet-900/40 text-violet-300 border border-violet-700/50'
-                       : 'bg-violet-100 text-violet-700 border border-violet-200'
-              }`}>
+              <span key={t} className="text-xs px-2 py-0.5 rounded-full font-medium"
+                style={{ backgroundColor: 'var(--bg-tertiary)', color: 'var(--info)' }}
+              >
                 #{t}
               </span>
             ))}
@@ -121,13 +117,11 @@ export default function LinearView() {
                 {/* Section header */}
                 <div className="flex items-center gap-2 mb-3">
                   <span className="text-base">{config.icon}</span>
-                  <span className={`text-xs font-bold uppercase tracking-widest ${
-                    isDark ? 'text-gray-400' : 'text-gray-500'
-                  }`}>
+                  <span className="text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--text-secondary)' }}>
                     {config.label}s
                   </span>
-                  <div className={`flex-1 h-px ${isDark ? 'bg-gray-800' : 'bg-gray-200'}`} />
-                  <span className={`text-xs ${isDark ? 'text-gray-600' : 'text-gray-400'}`}>
+                  <div className="flex-1 h-px" style={{ backgroundColor: 'var(--border)' }} />
+                  <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
                     {nodes.length}
                   </span>
                 </div>
@@ -137,7 +131,6 @@ export default function LinearView() {
                       key={node.id}
                       node={node}
                       nodeMap={nodeMap}
-                      isDark={isDark}
                       isSelected={selectedNodeId === node.id}
                       onSelect={() => selectNode(selectedNodeId === node.id ? null : node.id)}
                     />
@@ -150,19 +143,15 @@ export default function LinearView() {
 
         {/* Warnings panel */}
         {document.warnings.length > 0 && (
-          <div className={`mx-4 mb-6 rounded-xl border p-4 ${
-            isDark
-              ? 'bg-amber-950/30 border-amber-800/50'
-              : 'bg-amber-50 border-amber-200'
-          }`}>
+          <div className="mx-4 mb-6 rounded-xl border p-4"
+            style={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--warning)', color: 'var(--warning)' }}
+          >
             <div className="flex items-center gap-2 mb-2">
-              <AlertTriangle size={14} className="text-amber-500" />
-              <span className={`text-sm font-semibold ${isDark ? 'text-amber-300' : 'text-amber-700'}`}>
-                Broken References
-              </span>
+              <AlertTriangle size={14} />
+              <span className="text-sm font-semibold">Broken References</span>
             </div>
             {document.warnings.map((w, i) => (
-              <div key={i} className={`text-xs mt-1 font-mono ${isDark ? 'text-amber-400' : 'text-amber-600'}`}>
+              <div key={i} className="text-xs mt-1 font-mono" style={{ color: 'var(--warning)' }}>
                 [{w.nodeId}] → [{w.refId}] not defined
               </div>
             ))}
@@ -174,11 +163,10 @@ export default function LinearView() {
 }
 
 function NodeCard({
-  node, nodeMap, isDark, isSelected, onSelect
+  node, nodeMap, isSelected, onSelect
 }: {
   node: ArgNode;
   nodeMap: Map<string, ArgNode>;
-  isDark: boolean;
   isSelected: boolean;
   onSelect: () => void;
 }) {
@@ -188,24 +176,12 @@ function NodeCard({
     <div
       id={`node-${node.id}`}
       onClick={onSelect}
-      className={`
-        group relative rounded-xl border-l-4 border px-4 py-3 cursor-pointer
-        transition-all duration-150 select-none
-        ${isSelected
-          ? isDark
-            ? 'ring-2 ring-violet-500/60 shadow-lg shadow-violet-900/20'
-            : 'ring-2 ring-violet-400/60 shadow-lg shadow-violet-100'
-          : isDark
-            ? 'hover:shadow-md hover:shadow-black/30'
-            : 'hover:shadow-md hover:shadow-gray-200'
-        }
-      `}
+      className="group relative rounded-xl border-l-4 border px-4 py-3 cursor-pointer transition-all duration-150 select-none"
       style={{
         borderLeftColor: config.dot,
-        borderColor: isSelected ? config.dot : isDark ? '#1f2937' : '#e5e7eb',
-        background: isDark
-          ? isSelected ? `${config.dot}15` : '#111827'
-          : isSelected ? `${config.dot}08` : '#ffffff',
+        borderColor: isSelected ? config.dot : 'var(--border)',
+        background: isSelected ? `${config.dot}15` : 'var(--bg-secondary)',
+        boxShadow: isSelected ? `0 4px 12px ${config.dot}20` : 'none'
       }}
     >
       {/* Header row */}
@@ -214,30 +190,29 @@ function NodeCard({
           {/* ID badge */}
           <span
             className="font-mono font-bold text-xs px-2 py-0.5 rounded-md"
-            style={{
-              background: `${config.dot}22`,
-              color: config.dot,
-            }}
+            style={{ background: `${config.dot}22`, color: config.dot }}
           >
             [{node.id}]
           </span>
           {/* Layer badge */}
-          <span className={`text-xs px-1.5 py-0.5 rounded font-medium ${
-            isDark ? 'bg-gray-800 text-gray-400' : 'bg-gray-100 text-gray-500'
-          }`}>
+          <span className="text-xs px-1.5 py-0.5 rounded font-medium"
+            style={{ backgroundColor: 'var(--bg-tertiary)', color: 'var(--text-secondary)' }}
+          >
             {config.label}
           </span>
           {/* Objection type */}
           {node.type && (
-            <span className="text-xs px-1.5 py-0.5 rounded font-medium bg-rose-500/15 text-rose-400 border border-rose-500/30">
+            <span className="text-xs px-1.5 py-0.5 rounded font-medium"
+              style={{ backgroundColor: 'var(--error)', color: '#fff', opacity: 0.85 }}
+            >
               {node.type}
             </span>
           )}
           {/* Tags */}
           {node.tags?.map(tag => (
-            <span key={tag} className={`flex items-center gap-0.5 text-xs px-1.5 py-0.5 rounded ${
-              isDark ? 'bg-gray-800 text-gray-400' : 'bg-gray-100 text-gray-500'
-            }`}>
+            <span key={tag} className="flex items-center gap-0.5 text-xs px-1.5 py-0.5 rounded"
+              style={{ backgroundColor: 'var(--bg-tertiary)', color: 'var(--text-muted)' }}
+            >
               <Tag size={9} />
               {tag}
             </span>
@@ -245,30 +220,28 @@ function NodeCard({
         </div>
         {/* Warning indicator */}
         {node.warnings && node.warnings.length > 0 && (
-          <span title={node.warnings.join('\n')} className="text-amber-400 shrink-0">
+          <span title={node.warnings.join('\n')} style={{ color: 'var(--warning)' }}>
             <AlertTriangle size={13} />
           </span>
         )}
       </div>
 
       {/* Text content */}
-      <p className={`text-sm leading-relaxed ${isDark ? 'text-gray-200' : 'text-gray-800'}`}>
+      <p className="text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>
         <InlineText segments={node.parsedText} nodeMap={nodeMap} />
       </p>
 
       {/* Footer: refs / derived_from / target / answers */}
       {(node.refs || node.derived_from || node.target || node.answers) && (
-        <div className={`mt-2 pt-2 border-t flex flex-wrap gap-2 ${
-          isDark ? 'border-gray-800' : 'border-gray-100'
-        }`}>
+        <div className="mt-2 pt-2 border-t flex flex-wrap gap-2" style={{ borderColor: 'var(--border)' }}>
           {node.target?.map(t => (
-            <MetaLink key={t} label="targets" value={t} color="#f43f5e" isDark={isDark} />
+            <MetaLink key={t} label="targets" value={t} color={config.dot} />
           ))}
           {node.derived_from?.map(d => (
-            <MetaLink key={d} label="from" value={d} color="#3b82f6" isDark={isDark} />
+            <MetaLink key={d} label="from" value={d} color="var(--info)" />
           ))}
           {node.answers?.map(a => (
-            <MetaLink key={a} label="answers" value={a} color="#6366f1" isDark={isDark} />
+            <MetaLink key={a} label="answers" value={a} color="var(--info)" />
           ))}
           {node.refs?.map(r => (
             <a
@@ -276,7 +249,8 @@ function NodeCard({
               href={r.startsWith('http') ? r : undefined}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1 text-xs text-orange-400 hover:text-orange-300 underline underline-offset-2"
+              className="flex items-center gap-1 text-xs underline underline-offset-2"
+              style={{ color: 'var(--warning)' }}
               onClick={e => e.stopPropagation()}
             >
               <Link2 size={10} />
@@ -289,25 +263,23 @@ function NodeCard({
   );
 }
 
-function MetaBadge({ label, value, isDark }: { label: string; value: string; isDark: boolean }) {
+function MetaBadge({ label, value }: { label: string; value: string }) {
   return (
-    <span className={`text-xs px-2 py-0.5 rounded font-mono ${
-      isDark ? 'bg-gray-800 text-gray-400' : 'bg-gray-100 text-gray-500'
-    }`}>
-      <span className={isDark ? 'text-gray-500' : 'text-gray-400'}>{label}: </span>
+    <span className="text-xs px-2 py-0.5 rounded font-mono"
+      style={{ backgroundColor: 'var(--bg-tertiary)', color: 'var(--text-secondary)' }}
+    >
+      <span style={{ color: 'var(--text-muted)' }}>{label}: </span>
       {value}
     </span>
   );
 }
 
-function MetaLink({ label, value, color, isDark }: {
-  label: string; value: string; color: string; isDark: boolean;
+function MetaLink({ label, value, color }: {
+  label: string; value: string; color: string;
 }) {
   return (
-    <span className="flex items-center gap-1 text-xs font-mono"
-      style={{ color }}
-    >
-      <span className={isDark ? 'text-gray-600' : 'text-gray-400'}>{label}:</span>
+    <span className="flex items-center gap-1 text-xs font-mono" style={{ color }}>
+      <span style={{ color: 'var(--text-muted)' }}>{label}:</span>
       [{value}]
     </span>
   );

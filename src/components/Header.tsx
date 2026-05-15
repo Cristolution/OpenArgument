@@ -41,12 +41,15 @@ export default function Header() {
   const isDark = theme === 'dark';
 
   return (
-    <header className={`
+    <header className="
       flex items-center justify-between px-4 h-14 border-b shrink-0 z-50
-      ${isDark
-        ? 'bg-gray-950 border-gray-800 text-gray-100'
-        : 'bg-white border-gray-200 text-gray-900'}
-    `}>
+    "
+      style={{
+        backgroundColor: 'var(--bg-primary)',
+        borderColor: 'var(--border)',
+        color: 'var(--text-primary)'
+      }}
+    >
       {/* Logo */}
       <div className="flex items-center gap-2.5">
         <div className={`
@@ -66,25 +69,27 @@ export default function Header() {
       </div>
 
       {/* Center — View toggle */}
-      <div className={`flex items-center rounded-lg p-0.5 ${isDark ? 'bg-gray-800' : 'bg-gray-100'}`}>
+      <div className="flex items-center rounded-lg p-0.5" style={{ backgroundColor: 'var(--bg-tertiary)' }}>
         <button
           onClick={() => setViewMode('linear')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-all ${
-            viewMode === 'linear'
-              ? isDark ? 'bg-gray-700 text-white shadow' : 'bg-white text-gray-900 shadow'
-              : isDark ? 'text-gray-400 hover:text-gray-200' : 'text-gray-500 hover:text-gray-700'
-          }`}
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-all"
+          style={{
+            backgroundColor: viewMode === 'linear' ? 'var(--bg-secondary)' : 'transparent',
+            color: viewMode === 'linear' ? 'var(--text-primary)' : 'var(--text-muted)',
+            boxShadow: viewMode === 'linear' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none'
+          }}
         >
           <List size={15} />
           Linear
         </button>
         <button
           onClick={() => setViewMode('graph')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-all ${
-            viewMode === 'graph'
-              ? isDark ? 'bg-gray-700 text-white shadow' : 'bg-white text-gray-900 shadow'
-              : isDark ? 'text-gray-400 hover:text-gray-200' : 'text-gray-500 hover:text-gray-700'
-          }`}
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-all"
+          style={{
+            backgroundColor: viewMode === 'graph' ? 'var(--bg-secondary)' : 'transparent',
+            color: viewMode === 'graph' ? 'var(--text-primary)' : 'var(--text-muted)',
+            boxShadow: viewMode === 'graph' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none'
+          }}
         >
           <Network size={15} />
           Graph
@@ -94,27 +99,24 @@ export default function Header() {
       {/* Right actions */}
       <div className="flex items-center gap-1">
         {/* Panel toggles */}
-        <div className={`flex items-center rounded-lg p-0.5 mr-1 ${isDark ? 'bg-gray-800' : 'bg-gray-100'}`}>
+        <div className="flex items-center rounded-lg p-0.5 mr-1" style={{ backgroundColor: 'var(--bg-tertiary)' }}>
           <PanelToggleBtn
             active={visiblePanels.has('editor')}
             onClick={() => togglePanel('editor')}
             icon={<Code2 size={14} />}
             label="Editor"
-            isDark={isDark}
           />
           <PanelToggleBtn
             active={visiblePanels.has('view')}
             onClick={() => togglePanel('view')}
             icon={<LayoutPanelLeft size={14} />}
             label="View"
-            isDark={isDark}
           />
           <PanelToggleBtn
             active={visiblePanels.has('symbols')}
             onClick={() => togglePanel('symbols')}
             icon={<FlaskConical size={14} />}
             label="Symbols"
-            isDark={isDark}
           />
         </div>
 
@@ -126,27 +128,26 @@ export default function Header() {
           onChange={handleImport}
           className="hidden"
         />
-        <HeaderBtn onClick={() => fileInputRef.current?.click()} isDark={isDark} title="Import .arg.md">
+        <HeaderBtn onClick={() => fileInputRef.current?.click()} title="Import .arg.md">
           <FileUp size={15} />
           <span className="text-xs">Import</span>
         </HeaderBtn>
 
         {/* Export md */}
-        <HeaderBtn onClick={handleExportMd} isDark={isDark} title="Export .arg.md">
+        <HeaderBtn onClick={handleExportMd} title="Export .arg.md">
           <FileDown size={15} />
           <span className="text-xs">Export</span>
         </HeaderBtn>
 
         {/* Divider */}
-        <div className={`w-px h-6 mx-1 ${isDark ? 'bg-gray-700' : 'bg-gray-200'}`} />
+        <div className="w-px h-6 mx-1" style={{ backgroundColor: 'var(--border)' }} />
 
         {/* Theme */}
         <button
           onClick={toggleTheme}
           title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-          className={`p-2 rounded-lg transition-colors ${
-            isDark ? 'hover:bg-gray-800 text-gray-300' : 'hover:bg-gray-100 text-gray-600'
-          }`}
+          className="p-2 rounded-lg transition-colors"
+          style={{ color: 'var(--text-secondary)' }}
         >
           {isDark ? <Sun size={16} /> : <Moon size={16} />}
         </button>
@@ -155,9 +156,8 @@ export default function Header() {
         <button
           onClick={() => setShowDocs(true)}
           title="Documentation"
-          className={`p-2 rounded-lg transition-colors ${
-            isDark ? 'hover:bg-gray-800 text-gray-300' : 'hover:bg-gray-100 text-gray-600'
-          }`}
+          className="p-2 rounded-lg transition-colors"
+          style={{ color: 'var(--text-secondary)' }}
         >
           <BookOpen size={16} />
         </button>
@@ -169,17 +169,18 @@ export default function Header() {
 }
 
 function PanelToggleBtn({
-  active, onClick, icon, label, isDark
-}: { active: boolean; onClick: () => void; icon: React.ReactNode; label: string; isDark: boolean }) {
+  active, onClick, icon, label
+}: { active: boolean; onClick: () => void; icon: React.ReactNode; label: string }) {
   return (
     <button
       onClick={onClick}
       title={`Toggle ${label} panel`}
-      className={`flex items-center gap-1 px-2 py-1.5 rounded-md text-xs font-medium transition-all ${
-        active
-          ? isDark ? 'bg-gray-700 text-white' : 'bg-white text-gray-900 shadow'
-          : isDark ? 'text-gray-500 hover:text-gray-300' : 'text-gray-400 hover:text-gray-600'
-      }`}
+      className="flex items-center gap-1 px-2 py-1.5 rounded-md text-xs font-medium transition-all"
+      style={{
+        backgroundColor: active ? 'var(--bg-secondary)' : 'transparent',
+        color: active ? 'var(--text-primary)' : 'var(--text-muted)',
+        boxShadow: active ? '0 1px 3px rgba(0,0,0,0.1)' : 'none'
+      }}
     >
       {icon}
       {label}
@@ -188,17 +189,14 @@ function PanelToggleBtn({
 }
 
 function HeaderBtn({
-  onClick, isDark, title, children
-}: { onClick: () => void; isDark: boolean; title: string; children: React.ReactNode }) {
+  onClick, title, children
+}: { onClick: () => void; title: string; children: React.ReactNode }) {
   return (
     <button
       onClick={onClick}
       title={title}
-      className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm transition-colors ${
-        isDark
-          ? 'hover:bg-gray-800 text-gray-300 hover:text-white'
-          : 'hover:bg-gray-100 text-gray-600 hover:text-gray-900'
-      }`}
+      className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm transition-colors"
+      style={{ color: 'var(--text-secondary)' }}
     >
       {children}
     </button>

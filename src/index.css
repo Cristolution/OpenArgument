@@ -1,9 +1,54 @@
 @import "tailwindcss";
 
+/* Design System: Minimal Off-White/Off-Black Theme */
+:root {
+  /* Light mode - warm off-whites */
+  --bg-primary: #faf9f7;      /* warm off-white */
+  --bg-secondary: #f5f4f2;    /* slightly warmer surface */
+  --bg-tertiary: #efeceb;     /* cards/panels */
+  --border: #e2e0dc;          /* warm gray border */
+  --border-subtle: #eeecea;   /* very subtle borders */
+  --text-primary: #1c1917;    /* warm near-black */
+  --text-secondary: #57534e;  /* warm gray */
+  --text-muted: #a8a29e;      /* muted warm gray */
+
+  /* Semantic in light mode - softer, muted */
+  --success: #5d9a6d;         /* muted sage green */
+  --warning: #c9a84c;         /* muted gold */
+  --error: #c75d5d;           /* muted coral red */
+  --info: #5d7dc7;             /* muted blue */
+
+  /* Scrollbar for light mode */
+  --scrollbar-thumb: #d4d2cf;
+  --scrollbar-thumb-hover: #c4c2bf;
+}
+
+/* Dark mode - warm off-blacks */
+.dark {
+  --bg-primary: #1a1918;       /* warm off-black */
+  --bg-secondary: #232220;     /* slightly lighter warm dark */
+  --bg-tertiary: #2d2b29;     /* cards/panels */
+  --border: #3d3b38;          /* warm dark border */
+  --border-subtle: #333230;   /* subtle borders */
+  --text-primary: #f5f4f2;    /* warm off-white */
+  --text-secondary: #a8a29e;   /* warm gray */
+  --text-muted: #78716c;      /* muted warm gray */
+
+  /* Semantic in dark mode - more saturated but not harsh */
+  --success: #6db87c;
+  --warning: #d4a84c;
+  --error: #d46d6d;
+  --info: #6d8ed4;
+
+  /* Scrollbar for dark mode */
+  --scrollbar-thumb: #4d4b48;
+  --scrollbar-thumb-hover: #5d5b58;
+}
+
 /* Global scrollbar styling */
 * {
   scrollbar-width: thin;
-  scrollbar-color: oklch(0.45 0.09 285) oklch(0.15 0.01 285);
+  scrollbar-color: var(--scrollbar-thumb) var(--bg-secondary);
 }
 
 /* Webkit scrollbars */
@@ -17,27 +62,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: oklch(0.45 0.09 285);
+  background: var(--scrollbar-thumb);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.55 0.12 285);
-}
-
-/* Light theme scrollbars */
-.light-scrollbar::-webkit-scrollbar-thumb {
-  background: oklch(0.70 0.02 285);
-}
-
-.light-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.60 0.03 285);
-}
-
-/* Dark theme specific overrides */
-.dark,
-.dark * {
-  scrollbar-color: oklch(0.45 0.09 285) oklch(0.12 0.01 285);
+  background: var(--scrollbar-thumb-hover);
 }
 
 /* Custom scrollbar for panels */
@@ -53,22 +83,11 @@
 
 .overflow-y-auto::-webkit-scrollbar-thumb,
 .overflow-y-scroll::-webkit-scrollbar-thumb {
-  background: oklch(0.35 0.05 285);
+  background: var(--scrollbar-thumb);
   border-radius: 3px;
 }
 
 .overflow-y-auto::-webkit-scrollbar-thumb:hover,
 .overflow-y-scroll::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.45 0.08 285);
-}
-
-/* Light mode panel scrollbars */
-.bg-gray-50 .overflow-y-auto::-webkit-scrollbar-thumb,
-.bg-white .overflow-y-auto::-webkit-scrollbar-thumb {
-  background: oklch(0.80 0.02 285);
-}
-
-.bg-gray-50 .overflow-y-auto::-webkit-scrollbar-thumb:hover,
-.bg-white .overflow-y-auto::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.65 0.03 285);
+  background: var(--scrollbar-thumb-hover);
 }

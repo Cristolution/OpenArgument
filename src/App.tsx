@@ -17,17 +17,16 @@ export default function App() {
   const panelCount = [showEditor, showView, showSymbols].filter(Boolean).length;
 
   return (
-    <div className={`flex flex-col h-screen overflow-hidden ${isDark ? 'dark bg-gray-950' : 'bg-gray-100'}`}>
+    <div className={`flex flex-col h-screen overflow-hidden ${isDark ? 'dark' : ''}`}
+      style={{ backgroundColor: 'var(--bg-primary)' }}>
       <Header />
 
       <main className="flex flex-1 overflow-hidden">
         {/* Editor panel */}
         {showEditor && (
           <div
-            className={`flex flex-col border-r overflow-hidden ${
-              isDark ? 'border-gray-800' : 'border-gray-200'
-            }`}
-            style={{ width: panelCount === 3 ? '30%' : panelCount === 2 ? '45%' : '100%' }}
+            className="flex flex-col border-r overflow-hidden"
+            style={{ width: panelCount === 3 ? '30%' : panelCount === 2 ? '45%' : '100%', borderColor: 'var(--border)' }}
           >
             <EditorPanel />
           </div>
@@ -46,10 +45,8 @@ export default function App() {
         {/* Symbol palette */}
         {showSymbols && (
           <div
-            className={`flex flex-col border-l overflow-hidden ${
-              isDark ? 'border-gray-800' : 'border-gray-200'
-            }`}
-            style={{ width: '320px', minWidth: '280px' }}
+            className="flex flex-col border-l overflow-hidden"
+            style={{ width: '320px', minWidth: '280px', borderColor: 'var(--border)' }}
           >
             <SymbolPalette onInsert={insertSymbol} />
           </div>
