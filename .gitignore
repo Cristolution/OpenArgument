@@ -1,2 +1,43 @@
 node_modules/
 
+# Build output
+dist/
+
+# Vercel
+.vercel/
+
+# Playwright
+.playwright-mcp/
+
+# Claude Code settings (local only)
+.claude/settings.local.json
+
+# Images
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.svg
+*.ico
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Test files
+test_arg.md
+
+# Editor directories
+.vscode/
+.idea/
+*.swp
+*.swo
